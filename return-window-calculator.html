@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="apple-itunes-app" content="app-id=6821733719">
+  <title>Return Window Calculator | Estimate Your Last Day to Return</title>
+  <meta name="description" content="Estimate a return deadline from a purchase or delivery date. Choose which day counts first, check days left and download a calendar event. Free, no account.">
+  <link rel="canonical" href="https://awfasano.github.io/returnready/return-window-calculator.html">
+  <link rel="icon" href="icon.png">
+  <meta property="og:title" content="Return window calculator · ReturnReady">
+  <meta property="og:description" content="Count calendar days from purchase or delivery and save a reminder for a date you choose.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://awfasano.github.io/returnready/icon.png">
+  <meta property="og:url" content="https://awfasano.github.io/returnready/return-window-calculator.html">
+  <script type="module" src="return-window.js"></script>
+  <style>
+    :root{color-scheme:light;--ink:#1f2b38;--muted:#475766;--blue:#214dce;--line:#dedfd8}
+    *{box-sizing:border-box}
+    body{margin:0;background:#f7f5ed;color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+    main{max-width:960px;margin:auto;padding:28px 24px 42px}
+    a{color:var(--blue);text-underline-offset:4px}
+    a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #173ab2;outline-offset:3px}
+    nav,footer,.brand,.links{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+    nav,footer{justify-content:space-between}
+    .brand{gap:12px;font-weight:750;text-decoration:none;color:var(--ink)}
+    .brand img{border-radius:14px}
+    header{margin:44px 0 26px}
+    h1{font:normal clamp(38px,6.6vw,64px)/1.06 Georgia,serif;letter-spacing:-.035em;margin:0;text-wrap:balance}
+    h2{font-size:1.3rem;line-height:1.28;margin:0 0 12px}
+    p{margin:8px 0}
+    header p{color:var(--muted);font-size:1.16rem;max-width:59ch;margin-top:16px}
+    .tool{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:20px}
+    [hidden]{display:none!important}
+    .card{background:white;border:1px solid #e7e5dd;border-radius:24px;padding:clamp(18px,3vw,28px);min-width:0}
+    .answer{background:#edf2ff;border-color:#d2ddfb}
+    .eyebrow{font-size:.84rem;text-transform:uppercase;letter-spacing:.065em;color:var(--blue);font-weight:720;margin:0}
+    label,legend{font-size:.97rem;color:var(--ink);font-weight:660;display:block}
+    fieldset{border:0;margin:0 0 18px;padding:0;min-width:0}
+    legend{padding:0 0 8px}
+    .options{display:flex;gap:16px;flex-wrap:wrap}
+    .options label{display:flex;align-items:center;gap:7px;min-height:36px;font-weight:540;cursor:pointer}
+    .options input{accent-color:var(--blue);margin:0;width:19px;height:19px}
+    select,input:not([type=radio]),button{font:inherit;width:100%;min-width:0;max-width:100%;min-height:48px;border-radius:12px}
+    input:not([type=radio]),select{background:white;border:1px solid #8795a6;color:var(--ink);padding:10px 11px;margin:6px 0 16px}
+    input[aria-invalid=true]{border-color:#a13223}
+    #rule{margin-bottom:4px}
+    #advance{margin-bottom:6px}
+    #deadline{display:block;font:normal clamp(29px,4.2vw,40px)/1.1 Georgia,serif;letter-spacing:-.03em;margin:12px 0 8px}
+    #relative{font-weight:690}
+    #error{color:#842611;font-weight:600}
+    .hint,#explanation,#status,footer{font-size:.92rem;color:var(--muted)}
+    #calendar{border-top:1px solid #c2ceec;padding-top:18px;margin-top:18px}
+    button{background:var(--blue);color:white;border:0;font-weight:660;cursor:pointer;margin:8px 0 0;padding:12px}
+    button:hover{background:#183a9e}
+    button:disabled{background:#d4daea;color:#3e4e68;cursor:default}
+    .note{margin:15px 0 32px;color:var(--muted);font-size:.93rem;max-width:80ch}
+    .faq{max-width:76ch}
+    details{border-bottom:1px solid var(--line);padding:14px 0}
+    summary{font-weight:650;cursor:pointer}
+    .app{margin-top:32px}
+    .app p{max-width:64ch}
+    .app a{display:inline-block;font-weight:650;margin-top:10px}
+    footer{margin-top:36px;border-top:1px solid var(--line);padding-top:22px}
+    @media(max-width:760px){main{padding:20px 16px 36px}.tool{grid-template-columns:1fr;gap:14px}header{margin:28px 0 20px}header p{font-size:1.06rem}nav,.links{gap:12px;font-size:.94rem}}
+  </style>
+</head>
+<body><main>
+  <nav aria-label="Main">
+    <a class="brand" href="./"><img src="icon.png" alt="" width="48" height="48">ReturnReady</a>
+    <div class="links"><a href="support.html">Support</a><a href="privacy.html">Privacy</a></div>
+  </nav>
+  <header>
+    <h1>Return window calculator</h1>
+    <p>Estimate the last day to return an item. Check your receipt or the seller’s policy for the starting date and number of calendar days.</p>
+  </header>
+  <div class="tool" id="tool" hidden>
+    <form class="card" id="choices" autocomplete="off">
+      <fieldset>
+        <legend>Which date starts the window?</legend>
+        <div class="options">
+          <label><input type="radio" name="basis" value="purchase" checked> Purchase</label>
+          <label><input type="radio" name="basis" value="delivery"> Delivery</label>
+        </div>
+      </fieldset>
+      <label id="date-label" for="start">Purchase date</label>
+      <input id="start" type="date" min="1900-01-01" max="9989-12-31" aria-describedby="error" required>
+      <label for="days">Return window in calendar days</label>
+      <input id="days" type="text" inputmode="numeric" value="30" aria-describedby="error" required>
+      <label for="rule">Which day counts as day 1?</label>
+      <select id="rule">
+        <option value="next">The next day</option>
+        <option value="same">The selected date</option>
+      </select>
+      <p class="hint">Change this if the seller counts the purchase or delivery date itself.</p>
+    </form>
+    <section class="card answer" aria-labelledby="answer-title">
+      <h2 class="eyebrow" id="answer-title">Estimated last day</h2>
+      <div role="status" aria-live="polite" aria-atomic="true">
+        <p id="error" hidden></p>
+        <div id="estimate">
+          <time id="deadline"></time>
+          <p id="relative"></p>
+          <p id="explanation"></p>
+        </div>
+      </div>
+      <div id="calendar">
+        <label for="advance">When do you want to check the return?</label>
+        <select id="advance">
+          <option value="7">7 days before</option>
+          <option value="3" selected>3 days before</option>
+          <option value="1">1 day before</option>
+          <option value="0">On the estimated last day</option>
+        </select>
+        <p id="status" aria-live="polite"></p>
+        <button type="button" id="download" disabled>Download calendar event (.ics)</button>
+        <p class="hint">Open the file in your calendar to save it. Set an alert there if you want a notification.</p>
+      </div>
+    </section>
+  </div>
+  <section class="card" id="manual">
+    <h2>Count the days by hand</h2>
+    <p>For a 30-day window, add 30 days to the start date if counting begins the following day. Add 29 if the start date counts as day 1. Enable JavaScript to calculate other dates and download a calendar event.</p>
+  </section>
+  <p class="note">This estimate can’t confirm eligibility. Check whether you must start a request, ship the item or have it received by the deadline. Follow any return-by date and cutoff time the seller gives you.</p>
+  <section class="faq" aria-labelledby="examples">
+    <h2 id="examples">How to count a return window</h2>
+    <details>
+      <summary>When does a 30-day return window end?</summary>
+      <p>If your purchase was on January 10, counting January 11 as day 1 gives February 9. Counting January 10 itself as day 1 gives February 8. Use the rule in the seller’s terms.</p>
+    </details>
+    <details>
+      <summary>Should I use the purchase date or delivery date?</summary>
+      <p>Look at the wording on your order or receipt. If a store counts from delivery, enter the day the item arrived, even if you ordered it earlier. For split deliveries, check each item separately.</p>
+    </details>
+    <details>
+      <summary>What about weekends, holidays and gift returns?</summary>
+      <p>Every calendar day counts here, including February 29. If a policy uses business days or gives a holiday extension, ask the seller for the exact date. For a gift, check the gift receipt.</p>
+    </details>
+    <details>
+      <summary>What information is saved?</summary>
+      <p>Calculations run in your browser. This page doesn’t send your entries anywhere. The optional calendar file includes the reminder date and estimated last day. Your calendar provider may sync the event after you import it.</p>
+    </details>
+  </section>
+  <aside class="card app">
+    <h2>Keep the receipt with the date</h2>
+    <p>Once you confirm the deadline, enter it in ReturnReady on iPhone, iPad or Mac. Attach the receipt and choose when the app should remind you.</p>
+    <a href="https://apps.apple.com/app/apple-store/id6821733719?pt=121042041&amp;ct=returnwindow&amp;mt=8">See ReturnReady on the App Store</a>
+  </aside>
+  <footer><a href="track-return-deadlines.html">Track return deadlines</a><a href="keep-receipts-for-warranty.html">Keep receipts for warranty</a><a href="https://awfasano.github.io/tools/">Free tools</a></footer>
+</main></body>
+</html>
